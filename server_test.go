@@ -229,6 +229,22 @@ func TestEmptyOrCutOffDataFileIsRefused(t *testing.T) {
 	if _, err := OpenStore(cut); err == nil {
 		t.Fatal("a cut-off data file opened")
 	}
+	// Review: valid JSON without the lists opened as an empty register.
+	for _, content := range []string{"null", "{}", `{"settings":{"providerName":"x"},"events":null,"proposals":[]}`} {
+		f := filepath.Join(dir, "listless.json")
+		os.WriteFile(f, []byte(content), 0o600)
+		if _, err := OpenStore(f); err == nil {
+			t.Errorf("%s opened as an empty register", content)
+		}
+	}
+	saved := filepath.Join(dir, "saved.json")
+	st, _ := OpenStore(saved)
+	if err := st.Write(func(r *sow.Register) error { r.Settings.ProviderName = "x"; return nil }); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := OpenStore(saved); err != nil {
+		t.Fatalf("a register the tool saved with nothing issued yet must reopen: %v", err)
+	}
 }
 
 func TestFailedWriteChangesNothing(t *testing.T) {

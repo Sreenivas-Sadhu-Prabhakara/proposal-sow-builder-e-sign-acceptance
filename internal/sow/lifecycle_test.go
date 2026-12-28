@@ -290,6 +290,23 @@ func TestPrepareNeedsAReachableAddressAndPhoneCode(t *testing.T) {
 	if _, err := r.Prepare(id, "whatsapp", t0); err == nil || !strings.Contains(err.Error(), "country code") {
 		t.Fatalf("a WhatsApp link without a country code: %v", err)
 	}
+	// Review: the usual local forms passed the length check and gave wa.me/09171234567.
+	for _, phone := range []string{"0917 123 4567", "+63 (0) 917 123 4567", "098765 43210", "+91 0 98765 43210", "+91 98765 4321"} {
+		in.ClientPhone = phone
+		r.PutDraft(id, in)
+		r.Withdraw(id, "", t0)
+		issue(t, r, id, t0)
+		if m, err := r.Prepare(id, "whatsapp", t0); err == nil {
+			t.Errorf("%q gave a WhatsApp link to a number that does not exist: %s", phone, m.Href[:30])
+		}
+	}
+	in.ClientPhone = "+63 917 123 4567"
+	r.PutDraft(id, in)
+	r.Withdraw(id, "", t0)
+	issue(t, r, id, t0)
+	if m, err := r.Prepare(id, "whatsapp", t0); err != nil || !strings.HasPrefix(m.Href, "https://wa.me/639171234567?") {
+		t.Fatalf("a full Philippine number: %v %s", err, m.Href)
+	}
 	if err := r.PutSettings(Settings{BaseURL: "ftp://x"}); err == nil {
 		t.Fatal("accepted an ftp address")
 	}

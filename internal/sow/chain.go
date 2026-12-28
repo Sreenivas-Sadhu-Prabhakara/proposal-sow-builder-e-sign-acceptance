@@ -93,9 +93,10 @@ type ChainReport struct {
 // every acceptance must match the fingerprint recorded at issue. It names the
 // first entry where any of that fails.
 //
-// It detects an entry changed, removed or inserted after the fact. It cannot
-// detect someone who rewrites the whole file and recomputes every hash; the
-// receipt the client keeps (the acceptance entry's hash) is what catches that.
+// It detects an entry changed, inserted or removed from the middle after the
+// fact. It cannot detect entries cut off the end, or someone who rewrites the
+// whole file and recomputes every hash; the receipt the client keeps (the
+// acceptance entry's hash) is what catches that.
 func Verify(events []Event) ChainReport {
 	rep := ChainReport{OK: true, Entries: len(events)}
 	fail := func(seq int, format string, args ...any) ChainReport {

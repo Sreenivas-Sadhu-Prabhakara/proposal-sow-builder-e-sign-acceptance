@@ -84,8 +84,9 @@ Tests: `gofmt -l .`, `go vet ./...`, `go test ./...`.
   third-party timestamp. If the clock is wrong, the record is wrong.
 - **"Opened" is not "read", and not proof of who opened it.** Some mail scanners run scripts and would count as an
   open. The connection address recorded is what this server saw; behind a tunnel it is the tunnel's own address.
-- **The hash chain finds an entry that was changed, removed or inserted.** It cannot detect someone who rewrites the
-  whole file and recomputes every hash. The client's receipt code is what exposes that.
+- **The hash chain finds an entry that was changed, inserted, or removed from the middle.** Entries cut off the end
+  of the file (the newest acceptance or withdrawal, say) leave no break, and it cannot detect someone who rewrites the
+  whole file and recomputes every hash. The client's receipt code is what exposes both.
 - It sends no email or WhatsApp. It prepares a `mailto:` or `wa.me` link that you tap on your own device. "Marked
   sent" is your own statement.
 - No tax calculation, no currency conversion, no invoicing, no payment milestones, no counter-signature by the

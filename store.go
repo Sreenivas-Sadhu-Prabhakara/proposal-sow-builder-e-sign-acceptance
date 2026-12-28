@@ -47,9 +47,12 @@ func OpenStore(path string) (*Store, error) {
 		// An empty file is a cut-off one, not a new register. Opening it as new would hide the loss.
 		return nil, fmt.Errorf("the data file %s is empty: put your backup copy in its place, or delete the file to start a new register", absolute)
 	}
-	loaded := sow.New()
+	loaded := &sow.Register{}
 	if err := json.Unmarshal(raw, loaded); err != nil {
 		return nil, fmt.Errorf("the data file %s is not valid JSON: %w", absolute, err)
+	}
+	if loaded.Events == nil || loaded.Proposals == nil { // every save writes both; null, {} or a file without them is not a register
+		return nil, fmt.Errorf("the data file %s has no list of proposals or events, so it is not this tool's register: put your backup copy in its place, or delete the file to start a new register", absolute)
 	}
 	loaded.Normalise()
 	s.register = loaded

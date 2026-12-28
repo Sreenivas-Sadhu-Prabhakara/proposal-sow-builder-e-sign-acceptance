@@ -234,8 +234,12 @@ func (r *Register) Prepare(id, channel string, now time.Time) (Prepared, error) 
 			}
 			return -1
 		}, s.Client.Phone)
-		if len(digits) < 11 || len(digits) > 15 {
-			return Prepared{}, fmt.Errorf("the client phone %q needs its country code (91 for India, 63 for the Philippines) for a WhatsApp link", s.Client.Phone)
+		// wa.me wants the country code first and no trunk 0 (0917…, +63 (0) 917…), and +91 is always 10 digits after it.
+		bad := len(digits) < 11 || len(digits) > 15 || digits[0] == '0' ||
+			((strings.HasPrefix(digits, "91") || strings.HasPrefix(digits, "63")) && digits[2] == '0') ||
+			(strings.HasPrefix(digits, "91") && len(digits) != 12)
+		if bad {
+			return Prepared{}, fmt.Errorf("the client phone %q needs its country code (91 for India, 63 for the Philippines) and no leading 0 for a WhatsApp link, as in +63 917 123 4567 or +91 98765 43210", s.Client.Phone)
 		}
 		out.Href = "https://wa.me/" + digits + "?text=" + strings.ReplaceAll(url.QueryEscape(out.Text), "+", "%20")
 	case "copy":

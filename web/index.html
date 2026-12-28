@@ -195,7 +195,7 @@
   <section class="card panel" id="panel-record" hidden>
     <h2>Record check</h2>
     <div id="chain"></div>
-    <p class="note">Every event is chained to the one before with SHA-256, so an entry changed, removed or inserted in the data file shows up here with its number. Someone who rewrites the whole file and recomputes every hash would not show up here. That is what the client's receipt code is for: it is the hash of their acceptance entry, and it will not match a rewritten record. Times are this computer's clock, not an independent timestamp.</p>
+    <p class="note">Every event is chained to the one before with SHA-256, so an entry changed, inserted or removed from the middle of the data file shows up here with its number. Entries cut off the end of the file, or a whole file rewritten with every hash recomputed, would not show up here. That is what the client's receipt code is for: it is the hash of their acceptance entry, and it will not match a rewritten record. Times are this computer's clock, not an independent timestamp.</p>
 
     <h2 class="gap-top">Your details and the client link address</h2>
     <form id="settings" novalidate>

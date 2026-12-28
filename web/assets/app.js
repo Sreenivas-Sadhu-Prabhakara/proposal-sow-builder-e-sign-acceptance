@@ -8,6 +8,7 @@
   var P = null;          // /api/proposal for the current one
   var current = "";
   var draftSections = [], draftLines = [];
+  var dirty = "";        // id of the proposal whose on-screen draft has edits not yet saved
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -108,15 +109,20 @@
     $("send-body").hidden = !has; $("send-none").hidden = has;
     $("edit-id").textContent = has ? P.id : ""; $("send-id").textContent = has ? P.id : "";
     if (!has) return;
+    // A reload must not wipe edits that are not saved yet, and Issue must not freeze an older draft than the one on screen.
+    var keep = dirty === P.id;
+    if (!keep) dirty = "";
     var d = P.draft;
-    $("d-title").value = d.title; $("d-client").value = d.clientName; $("d-org").value = d.clientOrg;
-    $("d-email").value = d.clientEmail; $("d-phone").value = d.clientPhone; $("d-market").value = d.market;
-    $("d-currency").value = d.currency; $("d-valid").value = d.validUntil; $("d-tax").value = d.taxNote;
-    draftSections = d.sections.map(function (s) { return { kind: s.kind, title: s.title, body: s.body, fromBlock: s.fromBlock || "" }; });
-    draftLines = P.lines.map(function (l) { return { fromRate: l.fromRate || "", description: l.description, unit: l.unit, qty: l.qtyPlain, rate: l.ratePlain, amount: l.amountText }; });
-    renderSections(); renderLines();
+    if (!keep) {
+      $("d-title").value = d.title; $("d-client").value = d.clientName; $("d-org").value = d.clientOrg;
+      $("d-email").value = d.clientEmail; $("d-phone").value = d.clientPhone; $("d-market").value = d.market;
+      $("d-currency").value = d.currency; $("d-valid").value = d.validUntil; $("d-tax").value = d.taxNote;
+      draftSections = d.sections.map(function (s) { return { kind: s.kind, title: s.title, body: s.body, fromBlock: s.fromBlock || "" }; });
+      draftLines = P.lines.map(function (l) { return { fromRate: l.fromRate || "", description: l.description, unit: l.unit, qty: l.qtyPlain, rate: l.ratePlain, amount: l.amountText }; });
+      renderSections(); renderLines();
+    }
     var v = P.view;
-    $("draft-total").textContent = v.draftTotal ? "Draft total, as saved: " + v.draftTotal : "";
+    $("draft-total").textContent = (v.draftTotal ? "Draft total, as saved: " + v.draftTotal + "." : "") + (keep ? " You have changes that are not saved yet." : "");
     var miss = $("missing"); miss.textContent = "";
     if (v.missing.length) miss.appendChild(el("p", "note", "Before it can be issued it still needs: " + v.missing.join("; ") + "."));
     var iss = $("edit-issued");
@@ -174,6 +180,10 @@
     });
   }
 
+  function edited(ev) { if (current && ev.target.id !== "pick-block" && ev.target.id !== "pick-rate") dirty = current; }
+  $("draft").addEventListener("input", edited);
+  $("draft").addEventListener("change", edited);
+  $("draft").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b && b.type === "button") edited(ev); });
   $("add-section").addEventListener("click", function () { draftSections.push({ kind: "scope", title: "", body: "", fromBlock: "" }); renderSections(); });
   $("add-block").addEventListener("click", function () {
     var id = $("pick-block").value, b = S.blocks.filter(function (x) { return x.id === id; })[0];
@@ -196,7 +206,7 @@
       clientPhone: $("d-phone").value, market: $("d-market").value, currency: $("d-currency").value, taxNote: $("d-tax").value,
       validUntil: $("d-valid").value, sections: draftSections,
       lines: draftLines.map(function (l) { return { fromRate: l.fromRate, description: l.description, unit: l.unit, qty: l.qty, rate: l.rate }; }) };
-    api("PUT", "/api/proposal?id=" + encodeURIComponent(current), body).then(function () { flash("Draft saved.", "ok"); return load(); }).catch(fail);
+    api("PUT", "/api/proposal?id=" + encodeURIComponent(current), body).then(function () { dirty = ""; flash("Draft saved.", "ok"); return load(); }).catch(fail);
   });
 
   // ---------- send ----------
@@ -251,6 +261,7 @@
   }
 
   $("issue").addEventListener("click", function () {
+    if (dirty === current) { flash("The draft has changes that are not saved. Save the draft first: issuing freezes the saved draft, not what is on screen.", "bad"); return; }
     api("POST", "/api/issue?id=" + encodeURIComponent(current)).then(function (x) { flash("Version " + x.version + " issued. Prepare the message and send it yourself.", "ok"); return load(); }).catch(fail);
   });
   document.querySelectorAll("[data-prepare]").forEach(function (b) {
