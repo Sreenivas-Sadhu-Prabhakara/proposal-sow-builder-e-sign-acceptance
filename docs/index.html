@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Proposal &amp; SOW Builder with E-Sign Acceptance · Open MSME</title>
+<meta name="description" content="A free, single-binary tool that builds proposals and statements of work from reusable text blocks and a rate card, sends each version as a fingerprinted link, and records the client's timestamped typed-name acceptance in a hash-chained log.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Proposal &amp; SOW Builder <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Services · India and the Philippines</p>
+    <h1>Proposals and statements of work with a recorded acceptance</h1>
+    <p class="lede">Consultants send proposals as emailed PDFs, get a "looks good" in a chat, and argue about scope three months later. This tool freezes every version you send, fingerprints it, and records the client's typed-name acceptance of exactly that version.</p>
+    <div class="who">
+      <span class="pill">Freelancers, agencies, IT and consulting firms</span>
+      <span class="pill reg">IT Act 2000 s.10A · RA 8792 s.8</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Blocks and a rate card</h3><p>Write your scope, exclusions, assumptions and terms once. Insert them into any proposal as a copy, then price lines from your own rate card.</p></div>
+      <div class="feat"><h3>Exact money</h3><p>Every amount is in paise or centavos. Quantity × rate is rounded half up per line, and a comma is only ever read as a thousands separator.</p></div>
+      <div class="feat"><h3>Frozen versions</h3><p>Issuing a version freezes it with a SHA-256 fingerprint and a new link. Later edits to the draft, a block or a rate never reach it.</p></div>
+      <div class="feat"><h3>Honest tracking</h3><p>"Message prepared", "marked sent by you" and "opened in a browser" are three separate facts, and the tool never shows one as another.</p></div>
+      <div class="feat"><h3>Typed-name acceptance</h3><p>Only the latest live version, before its valid-until date on the market's clock, can be accepted, and only once. The client gets a receipt code.</p></div>
+      <div class="feat"><h3>Hash-chained record</h3><p>Every event is chained with SHA-256. The record check names the entry where an edit, deletion or insertion breaks it.</p></div>
+    </div>
+
+    <h2>Worked example (made up)</h2>
+    <p>The names and numbers here are invented to show the shape. Do not copy them.</p>
+    <p>A studio quotes "Website rebuild" to a client in India: 12.5 hours of development at ₹1,500 an hour and a fixed hosting setup of ₹4,999.50, with amounts exclusive of tax, valid until 15 January 2027.</p>
+    <ul>
+      <li>Development: 12.5 × ₹1,500.00 = <strong>₹18,750.00</strong></li>
+      <li>Hosting setup: 1 × ₹4,999.50 = <strong>₹4,999.50</strong></li>
+      <li>Total: ₹18,750.00 + ₹4,999.50 = <strong>₹23,749.50</strong>, followed by the statement "Amounts exclude taxes. Any GST or VAT due is added on the invoice."</li>
+    </ul>
+    <p>The studio issues version 1, prepares a WhatsApp message, sends it from its own phone and marks it sent. The client opens the link, types their name and email, ticks the box and accepts. The statement they accept names the proposal, the version, the total, the tax sentence and the 64-character fingerprint. If the studio edits the draft afterwards, the workspace says the draft now differs from the accepted version 1. The accepted text does not change.</p>
+    <p>If the client accepts at 00:00 IST on 16 January, the acceptance is refused even though it is still 15 January in UTC.</p>
+
+    <h2>The rules it takes account of</h2>
+    <ul>
+      <li><strong>India, Information Technology Act 2000, s.10A</strong>: a contract is not unenforceable solely because the proposal and acceptance were made electronically.</li>
+      <li><strong>India, IT Act 2000, s.3A and the Second Schedule</strong>: a typed name is not one of the specified electronic-signature techniques. This tool does not claim to make an s.3A signature.</li>
+      <li><strong>India, IT Act 2000, First Schedule</strong>: the Act does not apply to wills, trusts, powers of attorney, negotiable instruments other than cheques, or contracts for immovable property. Do not use this tool for those.</li>
+      <li><strong>Philippines, Electronic Commerce Act (RA 8792), s.8</strong>: an electronic signature is equivalent to a handwritten one when a prescribed procedure, not alterable by the parties, identifies the party, is reliable, is needed to proceed, and can be verified by the other party. The receipt code and the frozen versions are designed with this in mind. Whether a given acceptance meets s.8 is not something this tool decides.</li>
+    </ul>
+    <p>Sources and dates are in the README. This is not legal advice. For a high-value contract, ask a lawyer whether a typed-name acceptance is enough.</p>
+
+    <h2>How to run it</h2>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/proposal-sow-builder-e-sign-acceptance
+cd proposal-sow-builder-e-sign-acceptance
+go build .
+./proposal-sow-builder-e-sign-acceptance -addr 127.0.0.1:8080 -share-addr 127.0.0.1:8081</code></pre>
+    <ol class="steps">
+      <li>Open <code>http://127.0.0.1:8080</code>. This is your workspace, on your own computer only.</li>
+      <li>Point a tunnel or reverse proxy you trust at port 8081. That server serves client pages and nothing else. Set its public address under Record and settings.</li>
+      <li>Add your blocks and rates, write a proposal, issue it, prepare the message and send it yourself.</li>
+    </ol>
+
+    <h2>What it does not do</h2>
+    <p>It is not a digital signature certificate or Aadhaar eSign, and it checks no identity: anyone holding the link can accept, and the workspace warns when the email they type differs from the client's. Times come from your computer's clock. "Opened" does not mean read, and it is no proof of who opened the page. The hash chain cannot detect someone who rewrites the whole file and recomputes every hash; the client's receipt code can. The tool sends no messages, computes no tax, converts no currency and makes no outbound connection.</p>
+
+    <h2>Related tools</h2>
+    <p>Once a proposal is accepted, track hours against it with the <a href="https://sreenivas-sadhu-prabhakara.github.io/retainer-burn-scope-creep-meter/">Retainer Burn &amp; Scope-Creep Meter</a>, or bill overseas clients with <a href="https://sreenivas-sadhu-prabhakara.github.io/multi-currency-timesheet-billing-va/">Multi-Currency Timesheet &amp; Billing</a>.</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Part of Open MSME. MIT licence.</span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></div></footer>
+<script src="assets/ui.js"></script>
+</body>
+</html>

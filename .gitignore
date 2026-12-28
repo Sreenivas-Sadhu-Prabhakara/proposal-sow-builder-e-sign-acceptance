@@ -1,0 +1,15 @@
+# the built binary
+/proposal-sow-builder-e-sign-acceptance
+/proposal-sow-builder-e-sign-acceptance.exe
+
+# the register: proposals, client contacts and signatures, never commit them
+*-data.json
+*-data.json.tmp-*
+evidence-*.json
+
+.tmp/
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

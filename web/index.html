@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposal &amp; SOW Builder · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Proposal &amp; SOW Builder <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Services · India and the Philippines</p>
+    <h1>Proposals and statements of work, with a recorded acceptance</h1>
+    <p class="lede">Build a proposal from your own reusable text blocks and rate card. Each version you send is frozen and fingerprinted, its link records when it is opened, and the client's typed-name acceptance is tied to exactly that version, so there is no argument later about what scope was agreed.</p>
+    <div class="who">
+      <span class="pill">Freelancers, agencies, IT and consulting firms</span>
+      <span class="pill reg">IT Act 2000 s.10A · RA 8792 s.8</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="current">Proposal you are working on</label>
+      <select id="current"><option value="">No proposal chosen</option></select>
+    </div>
+    <div class="btnrow tight"><button class="btn primary" type="button" id="new-proposal">New proposal</button></div>
+  </div>
+
+  <div id="alerts"></div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="list" aria-pressed="true">Proposals</button>
+    <button type="button" data-tab="edit" aria-pressed="false">Write the draft</button>
+    <button type="button" data-tab="send" aria-pressed="false">Send and track</button>
+    <button type="button" data-tab="blocks" aria-pressed="false">Text blocks</button>
+    <button type="button" data-tab="rates" aria-pressed="false">Rate card</button>
+    <button type="button" data-tab="record" aria-pressed="false">Record and settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- proposals -->
+  <section class="card panel" id="panel-list">
+    <h2>Your proposals, newest first</h2>
+    <div id="list"></div>
+    <p class="empty" id="list-empty" hidden>No proposals yet. Add a few text blocks and your rates first, then start one with New proposal.</p>
+    <p class="note">The status of each proposal is worked out from its record of events: issued, message prepared, marked sent by you, opened, accepted, withdrawn. "Prepared" means a message was written for you to send; only you know whether you sent it, so "marked sent" is your own statement.</p>
+  </section>
+
+  <!-- draft -->
+  <section class="card panel" id="panel-edit" hidden>
+    <h2>Write the draft <span class="hint" id="edit-id"></span></h2>
+    <p class="empty" id="edit-none">Choose a proposal above, or start a new one.</p>
+    <form id="draft" novalidate hidden>
+      <p class="note" id="edit-issued" hidden></p>
+      <div class="field"><label for="d-title">Title</label><input type="text" id="d-title" maxlength="200" placeholder="for example: Website rebuild, phase 1"></div>
+      <div class="row2">
+        <div class="field"><label for="d-client">Client's name</label><input type="text" id="d-client" maxlength="160" autocomplete="off"></div>
+        <div class="field"><label for="d-org">Client's organisation <span class="hint">optional</span></label><input type="text" id="d-org" maxlength="160" autocomplete="off"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="d-email">Client's email</label><input type="text" id="d-email" inputmode="email" maxlength="200" autocomplete="off"></div>
+        <div class="field"><label for="d-phone">Client's WhatsApp number <span class="hint">with country code, 91 or 63</span></label><input type="text" id="d-phone" inputmode="tel" maxlength="40" autocomplete="off" placeholder="+91 …"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="d-market">Market <span class="hint">sets the clock for the valid-until date</span></label>
+          <select id="d-market"><option value="">Choose</option><option value="IN">India (IST)</option><option value="PH">Philippines (PHT)</option></select></div>
+        <div class="field"><label for="d-currency">Currency</label>
+          <select id="d-currency"><option value="">Choose</option><option value="INR">INR, rupees</option><option value="PHP">PHP, pesos</option></select></div>
+        <div class="field"><label for="d-valid">Valid until <span class="hint">last day it can be accepted</span></label><div class="inp"><input type="date" id="d-valid"></div></div>
+      </div>
+      <div class="field"><label for="d-tax">Tax statement printed under the price <span class="hint">this tool computes no tax</span></label>
+        <select id="d-tax"><option value="">Choose</option></select></div>
+
+      <h3 class="sub">Sections</h3>
+      <div id="sections"></div>
+      <div class="adder">
+        <div class="field"><label for="pick-block">Insert a block from your library <span class="hint">the text is copied; later edits to the block do not change this proposal</span></label>
+          <select id="pick-block"><option value="">Choose a block</option></select></div>
+        <div class="btnrow tight"><button class="btn ghost" type="button" id="add-block">Insert block</button><button class="btn ghost" type="button" id="add-section">Blank section</button></div>
+      </div>
+
+      <h3 class="sub">Priced lines</h3>
+      <div id="lines"></div>
+      <div class="adder">
+        <div class="field"><label for="pick-rate">Add a line from your rate card <span class="hint">the rate is copied as it is today</span></label>
+          <select id="pick-rate"><option value="">Choose a rate</option></select></div>
+        <div class="btnrow tight"><button class="btn ghost" type="button" id="add-rate">Add rate line</button><button class="btn ghost" type="button" id="add-line">Custom line</button></div>
+      </div>
+      <p class="hint">Type numbers with a point for decimals (1.5). A comma is read only as a thousands separator, as in 1,00,000 or 100,000. Amounts are worked out exactly when you save: quantity × rate, rounded half up to the nearest paisa or centavo.</p>
+      <div class="totalbar" id="draft-total" aria-live="polite"></div>
+      <div id="missing"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save draft</button></div>
+    </form>
+  </section>
+
+  <!-- send -->
+  <section class="card panel" id="panel-send" hidden>
+    <h2>Send and track <span class="hint" id="send-id"></span></h2>
+    <p class="empty" id="send-none">Choose a proposal above.</p>
+    <div id="send-body" hidden>
+      <div id="send-state"></div>
+      <div class="btnrow"><button class="btn primary" type="button" id="issue">Issue a new version</button></div>
+      <p class="hint">Issuing freezes the saved draft as the next version, fingerprints it and makes a new link. Any earlier version's link then stops accepting.</p>
+
+      <h3 class="sub">Versions</h3>
+      <div id="versions"></div>
+
+      <h3 class="sub">Prepare the message</h3>
+      <p class="hint">This tool sends nothing. It writes the message; you send it from your own mail or WhatsApp.</p>
+      <div class="btnrow tight"><button class="btn ghost" type="button" data-prepare="email">Email</button><button class="btn ghost" type="button" data-prepare="whatsapp">WhatsApp</button><button class="btn ghost" type="button" data-prepare="copy">Plain text</button></div>
+      <div id="prepared" hidden>
+        <div class="field"><label for="msg">Message</label><textarea id="msg" rows="8" readonly></textarea></div>
+        <div class="btnrow tight"><a class="btn primary" id="msg-open" href="#" target="_blank" rel="noopener">Open</a><button class="btn ghost" type="button" id="msg-copy">Copy text</button></div>
+      </div>
+
+      <h3 class="sub">Did you send it?</h3>
+      <div class="row2">
+        <div class="field"><label for="sent-channel">How</label><select id="sent-channel"><option value="email">Email</option><option value="whatsapp">WhatsApp</option><option value="other">Some other way</option></select></div>
+        <div class="field"><label for="sent-note">Note <span class="hint">optional</span></label><input type="text" id="sent-note" maxlength="300"></div>
+      </div>
+      <div class="btnrow tight"><button class="btn ghost" type="button" id="mark-sent">Mark as sent by me</button></div>
+
+      <h3 class="sub">Acceptance</h3>
+      <div id="acceptance"></div>
+
+      <h3 class="sub">Record of events</h3>
+      <ol class="timeline" id="activity"></ol>
+      <div class="btnrow tight"><a class="btn ghost" id="evidence" href="#" download>Download this proposal's record (JSON)</a></div>
+
+      <h3 class="sub">Withdraw</h3>
+      <div class="row2">
+        <div class="field"><label for="withdraw-note">Reason <span class="hint">optional, kept in the record</span></label><input type="text" id="withdraw-note" maxlength="300"></div>
+        <div class="btnrow tight end"><button class="btn ghost danger" type="button" id="withdraw">Withdraw the live version</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- blocks -->
+  <section class="card panel" id="panel-blocks" hidden>
+    <h2>Reusable text blocks</h2>
+    <p class="hint">Scope paragraphs, deliverables, assumptions, exclusions and terms you use again and again. Exclusions and assumptions are what settle a scope argument later: write them down.</p>
+    <form id="block-form" novalidate>
+      <input type="hidden" id="b-id">
+      <div class="row2">
+        <div class="field"><label for="b-kind">Kind</label><select id="b-kind"></select></div>
+        <div class="field"><label for="b-title">Heading</label><input type="text" id="b-title" maxlength="200" placeholder="for example: Out of scope"></div>
+      </div>
+      <div class="field"><label for="b-body">Text</label><textarea id="b-body" rows="5" maxlength="20000" placeholder="for example: Content writing and stock photography are not included."></textarea></div>
+      <div class="btnrow tight"><button class="btn primary" type="submit" id="b-save">Save block</button><button class="btn ghost" type="button" id="b-clear">Clear</button></div>
+    </form>
+    <div id="blocks"></div>
+    <p class="empty" id="blocks-empty" hidden>No blocks yet.</p>
+  </section>
+
+  <!-- rates -->
+  <section class="card panel" id="panel-rates" hidden>
+    <h2>Rate card</h2>
+    <p class="hint">Your own rates. A proposal copies the rate when a line is added, so changing a rate here never changes a proposal already written or sent.</p>
+    <form id="rate-form" novalidate>
+      <input type="hidden" id="r-id">
+      <div class="row3">
+        <div class="field"><label for="r-code">Code <span class="hint">optional</span></label><input type="text" id="r-code" maxlength="40" placeholder="DEV"></div>
+        <div class="field"><label for="r-unit">Unit</label><input type="text" id="r-unit" maxlength="40" placeholder="hour, day, page, fixed"></div>
+        <div class="field"><label for="r-currency">Currency</label><select id="r-currency"><option value="INR">INR</option><option value="PHP">PHP</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="r-desc">Description</label><input type="text" id="r-desc" maxlength="300" placeholder="for example: Senior developer time"></div>
+        <div class="field"><label for="r-rate">Rate per unit</label><input type="text" id="r-rate" inputmode="decimal" maxlength="24" placeholder="digits, e.g. 2500.00"></div>
+      </div>
+      <div class="btnrow tight"><button class="btn primary" type="submit">Save rate</button><button class="btn ghost" type="button" id="r-clear">Clear</button></div>
+    </form>
+    <div id="rates"></div>
+    <p class="empty" id="rates-empty" hidden>No rates yet.</p>
+  </section>
+
+  <!-- record and settings -->
+  <section class="card panel" id="panel-record" hidden>
+    <h2>Record check</h2>
+    <div id="chain"></div>
+    <p class="note">Every event is chained to the one before with SHA-256, so an entry changed, removed or inserted in the data file shows up here with its number. Someone who rewrites the whole file and recomputes every hash would not show up here. That is what the client's receipt code is for: it is the hash of their acceptance entry, and it will not match a rewritten record. Times are this computer's clock, not an independent timestamp.</p>
+
+    <h2 class="gap-top">Your details and the client link address</h2>
+    <form id="settings" novalidate>
+      <div class="row2">
+        <div class="field"><label for="s-name">Your business name <span class="hint">printed on every version</span></label><input type="text" id="s-name" maxlength="160"></div>
+        <div class="field"><label for="s-email">Your email <span class="hint">printed on every version</span></label><input type="text" id="s-email" inputmode="email" maxlength="200"></div>
+      </div>
+      <div class="field"><label for="s-base">Client link address <span class="hint">where your client's browser reaches the client-link server</span></label><input type="text" id="s-base" maxlength="300" inputmode="url" placeholder="https://proposals.example.com"></div>
+      <div class="btnrow tight"><button class="btn primary" type="submit">Save</button></div>
+    </form>
+    <div id="share-status"></div>
+    <p class="hint">Data file: <span id="data-file-full" class="mono"></span>. It holds your clients' names, contacts and signatures and is readable only by your user account on this computer, and by anyone you copy it to. Back it up: it is the only copy of the record.</p>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Part of Open MSME. MIT licence. Runs on your computer; nothing is sent anywhere by this tool.</span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></div></footer>
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

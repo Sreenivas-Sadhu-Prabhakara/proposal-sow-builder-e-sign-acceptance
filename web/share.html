@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposal</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script src="/assets/theme-init.js"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/accent.css">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> <span id="brand-name">Proposal</span></span>
+    <span class="sp"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+  <div id="banner"></div>
+  <article id="doc" class="card sheetdoc" hidden></article>
+
+  <section class="card" id="accept" hidden>
+    <h2>Accept this proposal</h2>
+    <p class="hint">Typing your name and ticking the box records your acceptance of the version above, exactly as shown, with the date and time on the provider's computer. It is a typed-name acceptance, not a digital signature certificate.</p>
+    <form id="accept-form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="a-name">Your full name <span class="hint">this is your signature</span></label><input type="text" id="a-name" autocomplete="name" required maxlength="120"></div>
+        <div class="field"><label for="a-email">Your email</label><input type="text" id="a-email" inputmode="email" autocomplete="email" required maxlength="200"></div>
+      </div>
+      <div class="field"><label for="a-org">Accepting for an organisation? <span class="hint">optional: its name</span></label><input type="text" id="a-org" autocomplete="organization" maxlength="160"></div>
+      <p class="statement" id="a-statement" aria-live="polite"></p>
+      <label class="tick"><input type="checkbox" id="a-agree"> I have read this version and I accept it as stated above.</label>
+      <div class="btnrow"><button class="btn primary" type="submit" id="a-submit">Accept and sign</button></div>
+    </form>
+  </section>
+
+  <section class="card receipt" id="receipt" hidden>
+    <h2>Acceptance receipt</h2>
+    <div id="receipt-body"></div>
+    <p class="hint">Keep this page (print it or save it as a PDF). The receipt code is the fingerprint of the acceptance entry in the provider's record: if that record is ever altered, it will no longer match the code you hold.</p>
+    <div class="btnrow"><button class="btn ghost" type="button" id="print">Print or save</button></div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><span>Made with an Open MSME tool. Nothing on this page is sent anywhere except to the provider who gave you the link.</span></div></footer>
+<script src="/assets/ui.js"></script>
+<script src="/assets/share.js"></script>
+</body>
+</html>

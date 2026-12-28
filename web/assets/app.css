@@ -1,0 +1,128 @@
+/* Proposal & SOW Builder: the components the shared kit does not carry.
+   Built from the kit's tokens so light and dark both work. No inline styles
+   anywhere: the page's policy is style-src 'self'. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel h2 .hint, .panel h2 + .hint { font-weight: 400; }
+.hint { font-size: .85rem; color: var(--ink-3); max-width: 72ch; }
+h2.gap-top { margin-top: 28px !important; }
+.empty { font-size: .9rem; color: var(--ink-3); }
+.mono, code { font-family: var(--mono); font-size: .82rem; }
+.wrapcode { font-family: var(--mono); font-size: .78rem; overflow-wrap: anywhere; word-break: break-all; }
+.prewrap { white-space: pre-wrap; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.alert { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 10px 0;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+.alert.warn { border-left: 4px solid var(--warn); }
+.alert.bad { border-left: 4px solid var(--bad); }
+
+.siteline { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: end; margin: 22px 0 0; }
+.siteline .field { margin: 0; }
+.siteline > *, .row2 > *, .row3 > *, .adder > *, .linegrid > * { min-width: 0; }
+select { max-width: 100%; text-overflow: ellipsis; }
+.btnrow.tight { margin-top: 6px; }
+.btnrow.end { align-items: end; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+a.btn { display: inline-block; text-decoration: none; }
+.btn.danger:hover, .mini.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+textarea, input[type=date] { width: 100%; font: inherit; font-size: .95rem; padding: 11px 13px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+textarea { resize: vertical; line-height: 1.5; }
+textarea:focus, input[type=date]:focus { outline: 2px solid var(--tool); outline-offset: 1px; border-color: var(--tool); }
+
+/* list items: cards, so nothing is cut off on a phone */
+.item, .editrow { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 12px 14px; margin: 10px 0; }
+.editrow { background: var(--surface-2); }
+.item .head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.item .name { font-weight: 700; overflow-wrap: anywhere; }
+.meta { margin: 4px 0 0; font-size: .85rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.mini { font: inherit; font-size: .8rem; cursor: pointer; padding: 6px 10px; border-radius: 7px; text-decoration: none;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); display: inline-block; }
+.mini:hover { color: var(--ink); border-color: var(--ink-3); text-decoration: none; }
+.linegrid { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.2fr; gap: 10px; }
+.linegrid .field { margin: 0; }
+.amount { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+.adder { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; margin-top: 8px; }
+.adder .field { margin: 0; }
+.totalbar { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; margin: 12px 0; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .72rem;
+  padding: 3px 8px; border-radius: 6px; white-space: nowrap; border: 1px solid var(--line-2);
+  background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.red::before { background: var(--bad); }
+.chip.amber::before { background: var(--warn); }
+.chip.green::before { background: var(--ok); }
+/* Chip text stays neutral: small amber text on a tint falls under AA contrast. The dot carries the colour. */
+.chip { color: var(--ink); }
+
+.verdict { border-radius: var(--radius); border: 1px solid var(--line); padding: 16px 18px; margin: 4px 0 12px; }
+.verdict.yes { border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.verdict.no { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.verdict.unknown { border-color: var(--line-2); background: var(--surface-2); }
+.verdict .k { font-size: .76rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.verdict .v { font-size: 1.3rem; font-weight: 800; margin: 2px 0 4px; line-height: 1.2; }
+.verdict.yes .v { color: var(--ok); } .verdict.no .v { color: var(--bad); }
+.verdict .sub { font-size: .9rem; color: var(--ink-2); }
+
+dl.parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 18px; margin: 12px 0; }
+dl.parties div { min-width: 0; }
+dl.parties dt { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+dl.parties dd { margin: 1px 0 0; font-size: .9rem; overflow-wrap: anywhere; }
+.statement { font-size: .9rem; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line);
+  border-left: 3px solid var(--tool); border-radius: 8px; padding: 12px 14px; overflow-wrap: anywhere; }
+ol.timeline { list-style: none; padding: 0; margin: 0; }
+ol.timeline li { border-top: 1px solid var(--line); padding: 8px 0; font-size: .87rem; color: var(--ink-2); }
+ol.timeline .when { display: block; font-family: var(--mono); font-size: .74rem; color: var(--ink-3); }
+
+/* the client page */
+.doc { padding-top: 22px; padding-bottom: 10px; }
+.sheetdoc { margin-bottom: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.doc section.card { margin-bottom: 18px; }
+.dochead .eyebrow { font-family: var(--mono); font-size: .76rem; font-weight: 600; letter-spacing: .04em;
+  color: var(--tool-text); text-transform: uppercase; margin: 0; }
+.dochead h1 { margin: 6px 0 8px; font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.1rem); line-height: 1.12; }
+.docsec { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 14px; }
+.docsec h2 { font-size: 1.05rem; margin: 10px 0 6px; }
+.docsec .body { white-space: pre-wrap; color: var(--ink-2); overflow-wrap: anywhere; }
+.taxline { font-weight: 600; color: var(--ink); }
+.fingerprint { font-size: .8rem; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 16px; }
+.fingerprint code { overflow-wrap: anywhere; word-break: break-all; }
+.tablewrap { overflow-x: auto; }
+.verdict-line { font-size: .95rem; font-weight: 600; border-radius: 8px; padding: 12px 14px; margin: 0 0 14px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.verdict-line.bad { border-left: 4px solid var(--bad); }
+.verdict-line.warn { border-left: 4px solid var(--warn); }
+label.tick { display: flex; gap: 10px; align-items: baseline; font-size: .92rem; color: var(--ink); margin: 12px 0; cursor: pointer; }
+label.tick input { flex: none; width: 18px; height: 18px; }
+
+@media (max-width: 620px) {
+  .row2, .row3, .siteline, .adder, .linegrid { grid-template-columns: 1fr; }
+  /* A priced line becomes a labelled stack: no number is cut off mid-digit. */
+  table.lines thead { display: none; }
+  table.lines, table.lines tbody, table.lines tr, table.lines td { display: block; width: 100%; }
+  table.lines tr { border-bottom: 1px solid var(--line-2); padding: 6px 0; }
+  table.lines td { border: none; padding: 3px 0; text-align: right; display: flex; justify-content: space-between; gap: 12px; }
+  table.lines td::before { content: attr(data-label); color: var(--ink-3); font-family: var(--sans); font-size: .8rem; text-align: left; }
+  table.lines td:first-child { font-weight: 600; text-align: left; }
+  table.lines tr.total td:first-child { display: none; }
+}
+
+@media print {
+  .tabs, .flash, .siteline, .btnrow, #accept, .topbar, .foot { display: none !important; }
+  .card { border: none; padding: 0; }
+  .docsec, .item { break-inside: avoid; }
+}
+
+/* With the All tools link beside it, the Theme button's wider "Light" label would push the bar 2px past a phone. */
+@media (max-width: 480px) { .topbar .wrap { gap: 8px; } .themer { margin-left: 2px; } }
